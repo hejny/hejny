@@ -31,7 +31,7 @@
         "prettier-commit": "git diff --exit-code && npm run prettier && git add . && git commit --allow-empty -m \"🧹 Prettier\"",
         "generate-documents": "node scripts/generate-documents-pdf.js",
         "generate-documents-commit": "npm run generate-documents && git add . && git commit --allow-empty -m \"🏭🖼️ Generate PDF documents\"",
-        "preversion": "git pull && npm run generate-documents-commit && npm run prettier-commit && npm run lint && npm test",
+        "preversion": "git pull --no-rebase --no-edit && npm run generate-documents-commit && npm run prettier-commit && npm run lint && npm test",
         "postversion": "git push && git push --tags && echo \"Check the deploy process: https://github.com/hejny/hejny/actions/\""
     },
     "dependencies": {
